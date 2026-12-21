@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Flash 4 en COM "sans enregistrement" : seul Gdg.exe peut charger swflash.ocx (dossier du jeu). -->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity type="win32" name="TLC.GrainesDeGenie" version="1.0.0.1" processorArchitecture="x86"/>
+  <file name="swflash.ocx">
+    <comClass clsid="{D27CDB6E-AE6D-11cf-96B8-444553540000}" threadingModel="Apartment"
+              progid="ShockwaveFlash.ShockwaveFlash.4" tlbid="{D27CDB6B-AE6D-11cf-96B8-444553540000}"
+              description="Shockwave Flash"/>
+    <typelib tlbid="{D27CDB6B-AE6D-11cf-96B8-444553540000}" version="1.0" helpdir=""/>
+  </file>
+</assembly>
+
+

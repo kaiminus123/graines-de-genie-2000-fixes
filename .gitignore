@@ -1,0 +1,12 @@
+# Fichiers du jeu et de Flash : proteges par le droit d'auteur, ne jamais les ajouter
+*.exe
+*.ocx
+*.ttf
+*.TTF
+*.smk
+*.cab
+*.dll
+!jeu/ddraw.dll
+
+*.log
+*.o
