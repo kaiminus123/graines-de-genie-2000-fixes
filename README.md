@@ -3,25 +3,33 @@
 Correctif de compatibilité pour *Graines de Génie CE2* (TLC-Edusoft, 2000), un jeu prévu pour Windows 98.
 Il s'agit d'une `ddraw.dll` écrite pour ce jeu et placée dans son dossier. Les fichiers d'origine ne sont pas modifiés.
 
-**Le jeu n'est pas fourni** : il faut ton propre CD.
+**Le jeu n'est pas fourni** : il faut ton propre CD pour l'installer. Ensuite, il n'est plus nécessaire pour jouer.
 
 ## Installation
 
-1. **Copier le jeu en entier.** L'installation « medium » laisse une partie des données sur le CD et le jeu plante au démarrage.
+1. **Copier le jeu en entier.** L'installation « medium » laisse une partie des données sur le CD.
    Copie le dossier installé, puis complète avec le contenu du dossier `Gdg2M` du CD, dans un dossier hors de `Program Files`
    (par exemple `C:\Jeux\Graines de Genie CE2`).
 2. **Flash.** Extrais `SWFLASH.OCX` de `Extras\Flash4\InstallAXFlash.exe` (sur le CD) avec 7-Zip et mets-le dans le dossier du jeu
    sous le nom `swflash.ocx`. Rien n'est installé dans Windows : `Gdg.exe.manifest` le réserve au jeu.
-3. **Le correctif.** Jeu fermé, depuis ce dossier :
+3. **Le correctif.** Jeu fermé et CD dans le lecteur (seulement la première fois), depuis ce dossier :
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File installer.ps1 -Jeu "C:\Jeux\Graines de Genie CE2"
    ```
 
+   Le script copie aussi les fichiers qui manqueraient, puis règle le jeu pour qu'il se passe du CD.
+
 4. **Lancer** `Gdg.exe /s=FR_FMCE2` (l'option est obligatoire, sinon : « FR_FMCE2 not installed »). Le plus simple est un raccourci.
 
 Ne pas activer le mode de compatibilité Windows 98 sur `Gdg.exe`, et laisser `config.ini` en 800×600 :
-une résolution plus grande fait planter le jeu dans le jardin. Le jeu a toujours été testé avec le CD dans le lecteur.
+une résolution plus grande fait planter le jeu dans le jardin.
+
+## Jouer sans le CD
+
+Le jeu a un mode « installation complète » : `type_inst=3` dans `pack00\pack.cfg`. Il ne demande alors plus le disque et n'y cherche
+plus rien. L'installeur d'origine met `2`, d'où le message « Insérez le disque ». `installer.ps1` ne fait ce changement
+qu'après avoir vérifié que tous les fichiers du CD sont dans le dossier du jeu ; l'ancien réglage est gardé dans `pack.cfg.bak`.
 
 ## Réglages : `correctif.ini`
 
